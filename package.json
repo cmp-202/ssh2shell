@@ -31,7 +31,7 @@
   "devDependencies": {
     "@types/node": "22.20.5",
     "dotenv": "^18.0.10",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "scripts": {
     "build": "node scripts/build.js",
