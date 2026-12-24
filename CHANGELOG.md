@@ -8,6 +8,22 @@ Releases before `4.0.0` are recorded as git tags and GitHub Releases.
 
 ## [Unreleased]
 
+## [4.2.2] - 2026-12-24
+
+### Changed
+
+- Updated the `ssh2` dependency from `^1.4.0` to `^2.0.0` (`1.17.0` to `2.0.0`).
+  This moves installs off the CVE-flagged `1.17.0` and enforces an `ssh2` floor
+  above the Terrapin-affected 1.x releases. `ssh2` 2.0.0 drops Node < 16 (this
+  package already requires Node 18+), removes `zlib` from the default
+  compression list, and removes Pageant client authentication. The `ssh2shell`
+  API and behavior are unchanged.
+
+### Development
+
+- Updated the dev-only `@types/node` pin from `22.20.7` to `22.20.8`, staying on
+  the Node 22 typing line.
+
 ## [4.2.1] - 2026-11-25
 
 ### Added
@@ -242,7 +258,8 @@ See [docs/MIGRATING-4.md](./docs/MIGRATING-4.md) for the symptom-to-fix guide.
   `~/.ssh/id_ed25519` copies that were only needed by nested `ssh -i` hops.
 - `ssh2Client` is now `_ssh2Client` and is documented as an internal test seam.
 
-[Unreleased]: https://github.com/cmp-202/ssh2shell/compare/v4.2.1...HEAD
+[Unreleased]: https://github.com/cmp-202/ssh2shell/compare/v4.2.2...HEAD
+[4.2.2]: https://github.com/cmp-202/ssh2shell/compare/v4.2.1...v4.2.2
 [4.2.1]: https://github.com/cmp-202/ssh2shell/compare/v4.2.0...v4.2.1
 [4.2.0]: https://github.com/cmp-202/ssh2shell/compare/v4.1.0...v4.2.0
 [4.1.0]: https://github.com/cmp-202/ssh2shell/compare/v4.0.4...v4.1.0
